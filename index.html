@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dumbathon OTP Verification</title>
+  <meta name="description" content="Team Mentalist (No. 16) presents the least helpful OTP verification ever built. Frontend only.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315130f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffd400'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="wordmark">DUMBATHON</span>
+      <span class="dept">Dept. of Unnecessary Verification</span>
+    </div>
+    <div class="team" aria-label="Team Mentalist, team number 16">
+      <span class="team-label">Team</span>
+      <strong class="team-name">MENTALIST</strong>
+      <span class="team-no">№ 16</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Step 1 of ∞</p>
+      <h1 id="title">Prove you are you.<br><span class="h1-sub">In Kannada. With maths.</span></h1>
+      <p class="lede">
+        Generate a one-time password. For each of the four boxes, type an equation in Kannada
+        number words (in English letters) that works out to that digit, then press <kbd>Enter</kbd>.
+        Click <strong>Help</strong> ten times without stopping. Then catch the Submit button.
+      </p>
+
+      <ol class="checklist" id="checklist">
+        <li data-check="otp"><span class="tick" aria-hidden="true"></span>OTP generated</li>
+        <li data-check="equation"><span class="tick" aria-hidden="true"></span>All 4 equations solved</li>
+        <li data-check="match"><span class="tick" aria-hidden="true"></span>Result matches the OTP</li>
+        <li data-check="help"><span class="tick" aria-hidden="true"></span>Help clicked 10 times</li>
+      </ol>
+
+      <dl class="stats">
+        <div><dt>Warnings issued</dt><dd id="statWarnings">0</dd></div>
+        <div><dt>Comments delivered</dt><dd id="statComments">0</dd></div>
+        <div><dt>Submit escapes</dt><dd id="statDodges">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" id="card" aria-labelledby="cardTitle">
+      <div class="card-head">
+        <span id="cardTitle">OTP VERIFICATION</span>
+        <span class="secure"><span class="dot" aria-hidden="true"></span>Secure-ish</span>
+      </div>
+
+      <div class="field">
+        <div class="field-row">
+          <label class="label" id="otpLabel">Your 4-digit code</label>
+          <span class="hint">One equation per box</span>
+        </div>
+        <div class="otp" id="otp" role="group" aria-labelledby="otpLabel">
+          <input class="otp-box" inputmode="none" readonly tabindex="-1" aria-label="Digit 1" maxlength="1">
+          <input class="otp-box" inputmode="none" readonly tabindex="-1" aria-label="Digit 2" maxlength="1">
+          <input class="otp-box" inputmode="none" readonly tabindex="-1" aria-label="Digit 3" maxlength="1">
+          <input class="otp-box" inputmode="none" readonly tabindex="-1" aria-label="Digit 4" maxlength="1">
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-row">
+          <span class="label" id="eqLabel">Kannada equations, one per box</span>
+          <span class="eq-progress-text" id="eqProgressText" aria-live="polite">0/4 solved</span>
+        </div>
+        <div class="eq-progress" aria-hidden="true"><span id="eqProgressBar"></span></div>
+
+        <div class="eq-list" id="eqList" role="group" aria-labelledby="eqLabel">
+          <div class="eq-row" data-index="0">
+            <span class="eq-tag">Box 1</span>
+            <div class="eq-wrap">
+              <span class="eq-prefix" aria-hidden="true">ƒ</span>
+              <input class="eq-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                     placeholder="Equation for digit 1, press Enter" aria-label="Equation for box 1" aria-describedby="eqStatus">
+              <span class="eq-result" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="eq-row" data-index="1">
+            <span class="eq-tag">Box 2</span>
+            <div class="eq-wrap">
+              <span class="eq-prefix" aria-hidden="true">ƒ</span>
+              <input class="eq-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                     placeholder="Equation for digit 2, press Enter" aria-label="Equation for box 2" aria-describedby="eqStatus">
+              <span class="eq-result" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="eq-row" data-index="2">
+            <span class="eq-tag">Box 3</span>
+            <div class="eq-wrap">
+              <span class="eq-prefix" aria-hidden="true">ƒ</span>
+              <input class="eq-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                     placeholder="Equation for digit 3, press Enter" aria-label="Equation for box 3" aria-describedby="eqStatus">
+              <span class="eq-result" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="eq-row" data-index="3">
+            <span class="eq-tag">Box 4</span>
+            <div class="eq-wrap">
+              <span class="eq-prefix" aria-hidden="true">ƒ</span>
+              <input class="eq-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                     placeholder="Equation for digit 4, press Enter" aria-label="Equation for box 4" aria-describedby="eqStatus">
+              <span class="eq-result" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <p class="eq-status" id="eqStatus" aria-live="polite"></p>
+
+        <div class="example" aria-label="Example">
+          <p class="example-head"><span class="example-tag">EXAMPLE</span>Each equation fills one digit</p>
+          <ol class="example-list">
+            <li><span class="example-box">Box 1</span><code>ondu plus naalku</code><span class="example-eq">= 5</span></li>
+            <li><span class="example-box">Box 2</span><code>hattu minus elu</code><span class="example-eq">= 3</span></li>
+            <li><span class="example-box">Box 3</span><code>eradu plus mooru</code><span class="example-eq">= 5</span></li>
+            <li><span class="example-box">Box 4</span><code>nalku plus eradu</code><span class="example-eq">= 6</span></li>
+          </ol>
+          <p class="example-foot">Result: <strong>5356</strong></p>
+        </div>
+
+        <details class="dict">
+          <summary>Number words &amp; operators</summary>
+          <div class="dict-body">
+            <div class="dict-grid">
+              <span><b>0</b> sonne</span><span><b>1</b> ondu</span><span><b>2</b> eradu</span><span><b>3</b> mooru</span>
+              <span><b>4</b> nalku</span><span><b>5</b> aidu</span><span><b>6</b> aaru</span><span><b>7</b> elu</span>
+              <span><b>8</b> entu</span><span><b>9</b> ombattu</span><span><b>10</b> hattu</span><span><b>20</b> ippattu</span>
+              <span><b>30</b> moovattu</span><span><b>40</b> nalavattu</span><span><b>50</b> aivattu</span><span><b>60</b> aravattu</span>
+              <span><b>70</b> eppattu</span><span><b>80</b> embattu</span><span><b>90</b> tombattu</span><span><b>100</b> nooru</span>
+              <span><b>1000</b> saavira</span>
+            </div>
+            <p class="dict-ops">
+              <code>plus</code> <code>minus</code> <code>into</code> <code>divide</code>
+              <code>open bracket</code> <code>close bracket</code>
+              — numbers combine, e.g. <code>ippattu mooru</code>, <code>eradu nooru</code>, <code>mooru saavira</code>.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="generate" type="button">
+          <span class="btn-label">Generate OTP</span>
+        </button>
+        <button class="btn btn-help" id="help" type="button" aria-describedby="helpMeta">
+          <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="ring-track" cx="18" cy="18" r="15"></circle>
+            <circle class="ring-fill" id="helpRing" cx="18" cy="18" r="15"></circle>
+          </svg>
+          <span class="btn-label">Help</span>
+          <span class="help-count" id="helpCount" aria-live="polite">0/10</span>
+        </button>
+      </div>
+      <p class="help-meta" id="helpMeta">Stop clicking for 3 seconds and everything resets.</p>
+
+      <div class="submit-dock" id="submitDock">
+        <button class="btn btn-submit" id="submit" type="button">
+          <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>
+          <span class="btn-label">Submit</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Frontend only. No SMS, servers, databases or accounts were harmed. Your account will not actually be blocked.
+  </footer>
+
+  <!-- Jumpscare warning (random, full screen; independent of the comment deck) -->
+  <div class="scare" id="scare" role="alert" aria-live="assertive" hidden>
+    <div class="scare-noise" aria-hidden="true"></div>
+    <div class="scare-content" id="scareContent">
+      <div class="scare-inner">
+        <svg class="scare-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21L12 2.5z"/><path d="M12 9.5v5.5M12 18v.01"/></svg>
+        <div class="scare-text">
+          <p class="scare-kicker">⚠ SCAMMER ALERT ⚠</p>
+          <p class="scare-main" data-text="YOUR ACCOUNT WILL BE BLOCKED!">YOUR ACCOUNT WILL BE BLOCKED!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated SMS -->
+  <div class="sms" id="sms" aria-live="polite" hidden>
+    <div class="sms-head">
+      <span class="sms-app">MESSAGES</span><span class="sms-from">DM-DUMBTN</span><span class="sms-time">now</span>
+      <button class="sms-close" id="smsClose" type="button" aria-label="Dismiss message">×</button>
+    </div>
+    <p class="sms-title">Your OTP has arrived. Miracles do happen.</p>
+    <p class="sms-body">Your one-time password is <strong class="sms-code" id="smsCode">----</strong>. Do not share it with anyone.</p>
+  </div>
+  <button class="inbox" id="inbox" type="button" hidden>
+    <span class="inbox-dot" aria-hidden="true"></span>Show OTP message
+  </button>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Sarcastic comment popup (centre of the screen) -->
+  <div class="comment-pop" id="commentPop" role="status" aria-live="polite" hidden>
+    <div class="comment-card">
+      <div class="comment-meta"><span class="comment-kind"></span><span class="comment-count"></span></div>
+      <p class="comment-text"></p>
+      <div class="comment-timer" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="success" id="success" hidden role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="success-inner">
+      <p class="eyebrow">Verification complete</p>
+      <h2 id="successTitle">Verified.<br>Somehow.</h2>
+      <p class="success-msg">
+        You generated an OTP, did Kannada maths, begged for help ten times and cornered a button.
+        Your account will not be blocked. Today.
+      </p>
+      <dl class="success-stats" id="successStats"></dl>
+      <button class="btn btn-primary" id="restart" type="button"><span class="btn-label">Suffer again</span></button>
+    </div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
